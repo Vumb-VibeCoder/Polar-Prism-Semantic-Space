@@ -104,6 +104,8 @@ Five transient scratchpad fibers allocate **strictly over the illuminated subgra
 ## 30-Second Quickstart
 
 ```bash
+git clone https://github.com/Vumb-VibeCoder/Polar-Prism-Semantic-Space.git
+cd Polar-Prism-Semantic-Space
 pip install -r requirements.txt
 
 # 1. Run 3D v3.5 + 8D v4.0 + Natural-Language RuleTaker demo (~1 second, pure NumPy)
