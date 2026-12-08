@@ -101,9 +101,10 @@ Five transient scratchpad fibers allocate **strictly over the illuminated subgra
 
 ---
 
-## 30-Second Quickstart
+## Local
 
 ```bash
+
 git clone https://github.com/Vumb-VibeCoder/Polar-Prism-Semantic-Space.git
 cd Polar-Prism-Semantic-Space
 pip install -r requirements.txt
@@ -119,8 +120,21 @@ python benchmarks/bench_babi.py
 
 # 4. Reproduce external HuggingFace tasksource/ruletaker (add --with-slm on GPU)
 python benchmarks/bench_ruletaker.py
-```
 
+```
+## Google colab
+
+```bash
+!git clone https://github.com/Vumb-VibeCoder/Polar-Prism-Semantic-Space.git
+%cd Polar-Prism-Semantic-Space
+
+%pip install -q -r requirements.txt
+
+!python quickstart.py
+!python benchmarks/bench_v4_diagnostics.py
+!python benchmarks/bench_babi.py
+!python benchmarks/bench_ruletaker.py
+```
 ---
 
 ## Repository Structure
