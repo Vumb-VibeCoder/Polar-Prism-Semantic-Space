@@ -86,7 +86,7 @@ Five transient scratchpad fibers allocate **strictly over the illuminated subgra
 | Standard 3D Inference ($\Gamma = \mathbf{0}$) | 100.0% | **100.0%** | $+0.0\%$ | 0.00 KB |
 | Role + Temporal + Scoped Negation ($\rho, \tau$) | 18.0% | **100.0%** | **+82.0%** | $\le 1.31$ KB |
 | Combinatorial `AND`/`UNLESS` + Quantitative ($\Omega, \mu$) | 5.0% | **100.0%** | **+95.0%** | $\le 1.31$ KB |
-| Counterfactual Sandbox (`do(...)`, $\kappa = 0$) | 41.0% | **100.0%** | **+59.0%** | $\le 1.31$ KB (`max \|\|ΔW\|\| = 0.000000`) |
+| Counterfactual Sandbox (`do(...)`, $\kappa = 0$) | 41.0% | **100.0%** | **+59.0%** | $\le 1.31$ KB (write-lock $\max \lVert \Delta W \rVert = 0$) |
 
 ### 4. External Natural-Language Benchmark: `tasksource/ruletaker` (PPSS v4.0)
 
