@@ -1,32 +1,33 @@
 """
-Polar-Prism Semantic Space (PPSS) Core Package.
+Polar-Prism Semantic Space (PPSS) — Honest 3D & Coupled Torus Core Package.
 
-Implements:
-- Architecture B (v3.5): 3D Cylindrical Polar-Prism Core with 3-Axis Selective Ray Gate,
-  Hebbian-decay trace memory, closure-aware decoding, and uncertainty-locked continual learning.
-- PPSS v4.0: On-demand Gated 3D+5D Local Fiber Bundle (Algorithm 1: Two-Beat Lazy 8D Inference).
-- Automatic NL clause/rule parser and Brain-Mouth Hybrid SLM verbalizer interface.
+Implements the empirically verified PPSS distributional geometry:
+- C7 function-word filtering (df <= 5% of documents)
+- Eq. (1): Locked symmetric 0.5 PPMI sliding attraction
+- Eq. (2): C9 global co-occurrence z-score repulsion clipped to [-5, 0]
+- Coupled d-Torus Extension (T^2 / T^d): Cross-axis proximity-modulated C9 repulsion
+- Eq. (3): Intrinsic knowledge length L_A(n_A) & uniform density cap L_occ
+- Eq. (4): Topic-entropy radial depth D_A
+- Eq. (9): Unsupervised polarity height z_A = Pi(A) via P90-normalized PPMI
+- Eqs. (15)-(16): Local negation reflection (w=2) & contrast-clause sliding
+- Eq. (18)-(21): 3-Axis selective ray gate, Hebbian trace, illumination & closure
 """
 
-from .prism_3d import PolarPrism3D
-from .fiber_bundle_8d import GatedFiberBundle8D
-from .nl_parser import (
-    norm_ent,
-    norm_verb,
-    parse_atomic,
-    parse_theory,
-    solve_ruletaker_3d_or_8d,
+from .prism_3d import (
+    PolarPrism3D,
+    build_ppmi_zcooc,
+    circ_dist,
+    circular_kmeans,
+    wrap_angle,
 )
-from .hybrid_slm import HybridSLMInterface
+from .torus_td import PolarPrismTorus
 
 __all__ = [
     "PolarPrism3D",
-    "GatedFiberBundle8D",
-    "HybridSLMInterface",
-    "norm_ent",
-    "norm_verb",
-    "parse_atomic",
-    "parse_theory",
-    "solve_ruletaker_3d_or_8d",
+    "PolarPrismTorus",
+    "build_ppmi_zcooc",
+    "circ_dist",
+    "circular_kmeans",
+    "wrap_angle",
 ]
-__version__ = "4.0.0"
+__version__ = "3.7.0-honest"

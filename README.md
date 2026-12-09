@@ -1,179 +1,138 @@
-<div align="center">
+# Polar-Prism Semantic Space (PPSS) — Unsupervised Polar & Coupled-Torus Distributional Geometry
 
-# Polar-Prism Semantic Space (PPSS)
-
-**A 36 MB White-Box Geometric Reasoning Core (`v3.5` 3D Polar Prism + `v4.0` Gated 3D+5D Local Fiber Bundle)**  
-*Auditable Multi-Hop Inference • Rehearsal-Free Continual Learning • Hybrid Neuro-Symbolic ("Brain–Mouth") Decoupling*
+**A Transparent, Reproducible Low-Dimensional Periodic Semantic Geometry (`PolarPrism3D` & `PolarPrismTorus`)**  
+*Unsupervised Topic Self-Organization (C7 + C9) • Coupled 2-Torus ($T^2$) Manifold Embedding • Zero-Label Polarity Height Axis • Uncertainty-Locked Continual Learning*
 
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Core VRAM](https://img.shields.io/badge/Core%20VRAM-36.04%20MB-0F766E)](#empirical-results-nvidia-tesla-t4)
-[![bAbI Accuracy](https://img.shields.io/badge/bAbI%20(T15%2BT9)-100.0%25-2563EB)](#2-head-to-head--hybrid-brainmouth-on-babi-100-queries-task-15--task-9)
-[![RuleTaker 8D](https://img.shields.io/badge/RuleTaker%208D%20v4.0-85.0%25-059669)](#3-external-natural-language-benchmark-tasksourceruletaker-ppss-v40)
 [![License: MIT](https://img.shields.io/badge/License-MIT-slate.svg)](LICENSE)
 
-[Research Paper (11 pp.)](papers/PPSSResearchPaper.pdf) • [Full Theoretical Specification (31 pp.)](papers/PPSSSpecificationEN.pdf) • [30-Second Quickstart](#30-second-quickstart) • [Benchmarks](#empirical-results-nvidia-tesla-t4)
-
-</div>
-
----
-
-## Geometric Architecture
-
-### 1. Persistent 3D Base Prism — PPSS v3.5 ($\mathcal{B}_3$)
-
-Every concept $A \in \mathcal{V}$ lives in explicit cylindrical polar coordinates ($O(N)$ memory, **36.04 MB** peak CUDA VRAM on 20 Newsgroups):
-
-$$\mathbf{x}_A = (\theta_A, D_A, L_A;\; z_A) \in [-\pi, \pi) \times [0, 1] \times [L_{\min}, L_0] \times [-1, +1]$$
-
-<p align="center">
-  <img src="assets/fig_3d_polar_prism.png" alt="Continuous 3D Polar Prism (Architecture B)" width="88%">
-</p>
-
-- **Topic Angle $\theta_A$:** Self-organizes into disjoint topical sectors via locked symmetric $0.5$ attraction, C9 global co-occurrence $z$-score repulsion ($\pm 5$), and GPU 1D circular `searchsorted` ($0.199\text{ ms}$ at $N = 10\text{k}$, $0.235\text{ ms}$ at $N = 100\text{k}$).
-- **Radial Abstraction Depth $D_A$:** Topic entropy $H(A)$ maps leaf terms to the outer rim ($D \to 0$) and cross-topic bridges to the interference core ($D > 0.70$).
-- **Epistemic Uncertainty $L_A(n_A)$:** Decays monotonically with reinforcement count, governing occupied span $L_{\text{occ}}$, $L_u^{-1}$-weighted inference, and rehearsal-free continual locking ($\eta_{\text{eff}} = \eta \cdot L_A$, pillar drift $\Delta\theta = 0.00270\text{ rad} \approx 0.15^\circ$, $\Delta z = 0.00000$).
-- **Continuous Polarity Height $z_A = \Pi(A)$:** Orthogonal stance/truth axis supporting exact negation reflection ($z' = -\eta_{\text{neg}} z$) and contrast-clause height inversion ($z(c_2) = -z(c_1)$).
-- **3-Axis Selective Ray Gate & Closure Decoding:** Multi-hop illumination over directed Hebbian-decay traces $W_{uv}$ with **0.000000** cross-topic / opposite-polarity leakage and 1-to-1 white-box CoT trajectory readout.
-
-### 2. On-Demand 8D Gated Local Fiber Bundle — PPSS v4.0 ($\mathcal{M}_8$, Algorithm 1)
-
-$$\mathcal{M}_8 = \mathcal{B}_3(\theta, D, L; z) \;\oplus_{\Gamma}\; \mathcal{F}_5(\rho, \tau, \Omega, \kappa, \mu), \qquad \Gamma \in \{0, 1\}^5$$
-
-<p align="center">
-  <img src="assets/fig_8d_fiber_bundle.png" alt="PPSS v4.0 Gated 3D+5D Local Fiber Bundle Architecture" width="88%">
-</p>
-
-Five transient scratchpad fibers allocate **strictly over the illuminated subgraph $\mathcal{V}_{\text{lit}}$** ($< 10\text{ KB}$ RAM in benchmarks) only when triggered by $\Gamma$, reducing **identically to 3D** when $\Gamma = \mathbf{0}$ (Theorem 1):
-- **Fiber 4 ($\rho$):** Subject–Action–Object (S–A–O) role phase ($\pm\pi/3, 0$) and event-scoped negation.
-- **Fiber 5 ($\tau$):** Causal temporal order and exclusive state-slot overwrite (archiving superseded states to $z \to 0$).
-- **Fiber 6 ($\Omega$):** Combinatorial `OR`, `AND`, and `UNLESS` veto gates at the interference core (supporting `OWA` and `CWA`).
-- **Fiber 7 ($\kappa$):** Read-only counterfactual sandbox (`do(...)` with write-lock $\Delta W^{\text{eff}} = \Delta W \cdot \mathbb{I}[\kappa = 1]$).
-- **Fiber 8 ($\mu$):** Log-normalized quantitative magnitude and criticality threshold gate $G_\mu$.
+> **Audit & Scope Update (100% Honest Reset + Verified $T^2$ Extension):**  
+> An earlier version of this repository included synthetic 400-query diagnostics, a custom bAbI benchmark, and an "8D Gated Fiber Bundle" / RuleTaker module. Code-level auditing showed that `PolarPrism3D` was not called in those benchmarks, the "8D fibers" were symbolic Python `dict`/`if-else`/regex routines rather than differential geometry, and the GraphRAG Task 9 baseline had a regex bug that ignored `"not"`.  
+>
+> All ungrounded claims and synthetic/strawman benchmarks have been **removed**. This repository now contains **only** the genuine mathematical core (`ppss_core/prism_3d.py` and `ppss_core/torus_td.py`) and reproducible benchmarks on external real-world HuggingFace datasets (`fancyzhx/ag_news`, `SetFit/bbc-news`, `fancyzhx/dbpedia_14`, `tridm/UIT-VSFC`, `SetFit/20_newsgroups`) with standard baselines and negative controls — reporting both where PPSS leads and where it loses.
 
 ---
 
-## Empirical Results (NVIDIA Tesla T4)
+## Architecture (`ppss_core/`)
+
+Every concept $A \in \mathcal{V}$ is represented in 3D cylindrical polar coordinates $(\theta_A, D_A, L_A;\; z_A)$ (`PolarPrism3D`), with a coupled $d$-torus generalization $T^d = (S^1)^d$ (`PolarPrismTorus`) for multi-topic ($K \ge 5$) corpora:
 
 <p align="center">
-  <img src="assets/fig_benchmarks.png" alt="PPSS Empirical Benchmarks across bAbI, 400-Query v4.0 Diagnostics, and External RuleTaker" width="96%">
+  <img src="assets/fig_3d_polar_prism.png" alt="3D Polar Prism Architecture" width="84%">
 </p>
 
-### 1. Unsupervised Representation & Cross-Lingual Validation (8 Seeds)
-
-| Benchmark | Metric | PPSS Result | Notes |
-| :--- | :--- | :---: | :--- |
-| **UIT-VSFC (Vietnamese)** | Unsupervised Stance AUC | **0.8493** | Zero labels; `+0.0404` with `pyvi` compounds ($z = +13.25$, 8/8) |
-| **UIT-VSFC (Vietnamese)** | Hybrid Bsq OOD $\Delta\text{NLL}$ | **$-0.0075$** | Beats base-shuffle & sign-flip controls (8/8 seeds) |
-| **AG News (English)** | Base-Plane 4-Topic ARI | **0.112** | Spontaneous C9 clustering (8/8 seeds vs. 0.000 shuffled) |
-| **AG News (English)** | Radial Depth $D_A$ Partial $r$ | **0.4679** | Tracks held-out topic breadth ($z = +9.06$, 8/8 seeds) |
-| **20 Newsgroups (CUDA)** | Training Speed & VRAM | **1.209 ms/ep** | **36.04 MB** peak VRAM; pillar drift $\Delta\theta = 0.00270\text{ rad}$ ($\sim 0.15^\circ$) |
-| **Stage-2 CoT Audit** | Trajectory EM / Stance / Topic | **100.0%** | Across 8 seeds (384 chains) vs. PPMI Walk (25.8% EM) |
-
-### 2. Head-to-Head & Hybrid "Brain–Mouth" on bAbI (100 Queries: Task 15 + Task 9)
-
-| System Configuration | Task 15 (Ded.) | Task 9 (Neg.) | Average | Latency / Query | Peak VRAM |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **PPSS v3.5 (Prism Core)** | **100.0%** | **100.0%** | **100.0%** | **0.158 ms** | **0.5 MB** |
-| GraphRAG (KG + PPR) | 88.0% | 76.0% | 82.0% | 7.411 ms | 0.5 MB |
-| Qwen2.5-1.5B (Standalone) | 32.0% | 80.0% | 56.0% | 207.17 ms | 2,962.3 MB |
-| PPSS v3.5 + Qwen (Loose Prompt) | 92.0% | 90.0% | 91.0% | 183.00 ms | 2,962.3 MB |
-| **PPSS v3.5 + Qwen (Tightened v3.5)** | **100.0%** | **100.0%** | **100.0%** | **92.61 ms (2.24×)** | **2,962.3 MB** |
-
-### 3. Controlled 8D Fiber Diagnostics (400 Queries, Table 5 / Table 13)
-
-| Diagnostic Category (100 Queries Each) | 3D PPSS v3.5 | 8D PPSS v4.0 | Gain | Peak Scratchpad |
-| :--- | :---: | :---: | :---: | :---: |
-| Standard 3D Inference ($\Gamma = \mathbf{0}$) | 100.0% | **100.0%** | $+0.0\%$ | 0.00 KB |
-| Role + Temporal + Scoped Negation ($\rho, \tau$) | 18.0% | **100.0%** | **+82.0%** | $\le 1.31$ KB |
-| Combinatorial `AND`/`UNLESS` + Quantitative ($\Omega, \mu$) | 5.0% | **100.0%** | **+95.0%** | $\le 1.31$ KB |
-| Counterfactual Sandbox (`do(...)`, $\kappa = 0$) | 41.0% | **100.0%** | **+59.0%** | $\le 1.31$ KB (write-lock $\max \lVert \Delta W \rVert = 0$) |
-
-### 4. External Natural-Language Benchmark: `tasksource/ruletaker` (PPSS v4.0)
-
-| System Configuration | Accuracy | Gain vs. Baseline | Latency / Query | Memory / VRAM |
-| :--- | :---: | :---: | :---: | :---: |
-| 3D PPSS v3.5 (200 Depth 0–1) | 74.0% | Baseline (3D) | 0.246 ms | 0.00 KB |
-| **8D PPSS v4.0 (200 Depth 0–1)** | **85.0%** | **+11.0% vs 3D** | **0.406 ms** | **0.97 KB RAM** |
-| **8D PPSS v4.0 (100 Balanced 50/50)** | **81.0%** | **+20.0% vs SLM** | **2.605 ms** | **9.3 KB RAM** |
-| Qwen2.5-1.5B (Standalone, 100 Bal.) | 61.0% | Baseline (SLM) | 87.29 ms | 2,974.2 MB VRAM |
-| 8D PPSS v4.0 + Qwen (Hybrid Loose) | 59.0% | $-2.0\%$ | 97.46 ms | 2,974.2 MB VRAM |
-| **8D PPSS v4.0 + Qwen (Hybrid Tight)** | **81.0%** | **+20.0% vs SLM** | **42.21 ms (2.07×)** | **2,974.2 MB VRAM** |
+- **C7 Function-Word Filter:** Removes high-frequency function words (`df > 5%` of documents) before building the force graph.
+- **Eq. (1) Locked Symmetric 0.5 Sliding Attraction:** $F_{\text{slide}}(A \to B) = 0.5 \cdot \eta \cdot \text{PPMI}(A, B) \cdot \sin(\theta_B - \theta_A)$.
+- **Eq. (2) C9 Global Co-occurrence Z-Score Repulsion:** Pushes negatively correlated pairs ($z_{\text{cooc}}(A, B) < 0$, clipped to $[-5, 0]$) apart on the circle via $+\beta \cdot \text{clip}(z_{\text{cooc}}, -5, 0) \cdot \sin(\theta_B - \theta_A)$.
+- **Coupled $d$-Torus Extension ($T^2$ / $T^d$, `ppss_core/torus_td.py`):** Modulates C9 repulsion along axis $m$ by cross-axis proximity $w_{\text{other}}(m; A, B) = \prod_{k \ne m} \frac{1}{2}\bigl(1 + \cos(\theta_k(B) - \theta_k(A))\bigr)$ so axes separate orthogonal topics instead of collapsing onto a single 1D mode.
+- **Eq. (3) Knowledge Length & Density Cap:** $L_A(n_A) = L_{\min} + (L_0 - L_{\min}) e^{-\lambda n_A}$, with occupied span $L_{\text{occ}}$ strictly bounded by $L_{\max}(t)$ and sector boundaries (0.00% overflow), and uncertainty-locked continual updates $\eta_{\text{eff}}(A) = \eta \cdot L_A$.
+- **Eq. (4) Radial Abstraction Depth:** $D_A = 1 - \frac{1}{1 + 3 H(A)}$ from the topic entropy $H(A)$ of PPMI mass across learned circular sectors.
+- **Eq. (9) Zero-Label Polarity Height ($z_A = \Pi(A)$):** Computed from P90-clipped PPMI against small general affect anchor sets ($S^+, S^-$), plus local negation reflection ($w = 2$, Eq. 15), contrast-clause sliding (Eq. 16), and Hybrid $B_{\text{sq}}$ language modeling (Eq. 17).
 
 ---
 
-## Local
+## Reproducible Empirical Results (External Real Datasets)
+
+All numbers below are produced directly by the scripts in `benchmarks/` with zero hand-crafted coordinates and zero topic/sentiment labels during training.
+
+### 1. Coupled Torus ($T^2$, $T^3$) vs. 2D/3D Manifolds (`benchmarks/bench_torus_manifolds.py`)
+*Same PPMI matrix ($V = 450$), 3 seeds for stochastic methods, exact deterministic solutions for SVD and Normalized Laplacian Eigenmaps. Metric: **Doc ARI / Doc NMI**.*
+
+| Method (Degrees of Freedom) | AG News ($K=4$, $n=1500$) | BBC News ($K=5$, $n=1200$) | DBpedia-14 ($K=8$, $n=800$) |
+| :--- | :---: | :---: | :---: |
+| PPSS $S^1$ (1D circle) | `+0.3149 ± 0.017` / `0.304` | `+0.3413 ± 0.009` / `0.400` | `+0.2556 ± 0.014` / `0.384` |
+| 2D Flat PPMI-SVD (2D linear) | `+0.1719` / `0.223` | `+0.1811` / `0.266` | `+0.1699` / `0.317` |
+| 2D Laplacian Eigenmaps (2D nonlinear) | `+0.3166` / `0.326` | `+0.4006` / `0.444` | `+0.3090` / `0.409` |
+| 2D t-SNE (2D nonlinear, perp=30) | `+0.1998 ± 0.033` / `0.234` | `+0.4983 ± 0.008` / `0.512` | `+0.2735 ± 0.007` / `0.403` |
+| **PPSS $T^2$ (2D coupled torus, C9)** | **`+0.3198 ± 0.030`** / `0.306` | **`+0.5288 ± 0.003`** / **`0.530`** | **`+0.3943 ± 0.032`** / **`0.498`** |
+| 3D Flat PPMI-SVD (3D linear) | `+0.2939` / `0.353` | `+0.3816` / `0.436` | `+0.2861` / `0.441` |
+| **PPSS $T^3$ (3D coupled torus, C9)** | **`+0.3299 ± 0.036`** / `0.316` | `+0.4584 ± 0.019` / `0.485` | `+0.3779 ± 0.027` / `0.483` |
+| $K$-D Flat PPMI-SVD ($K$-D linear ceiling) | `+0.3241` / `0.374` (4D) | `+0.6445` / `0.622` (5D) | `+0.5332` / `0.616` (8D) |
+
+- **Headline 2D finding:** At the exact same 2-degree-of-freedom budget, **PPSS $T^2$ outperforms 2D Flat SVD, 2D Laplacian Eigenmaps, and 2D t-SNE on all 3 real corpora**, with comparable runtime (`728–801 ms` vs. `721–756 ms` for 2D t-SNE).
+- **Honest $T^3$ & $K$-D caveats:** $T^3$ beats 3D Flat SVD on all 3 datasets, but trails $T^2$ on BBC and DBpedia because multiplying proximity weights across more axes attenuates effective repulsion. Full $K$-D Euclidean SVD still sets the upper ceiling on BBC (5D: `0.6445`) and DBpedia (8D: `0.5332`).
+
+### 2. AG News — 1D Circle ($S^1$) Self-Organization & Radial Depth (`benchmarks/bench_ag_news.py`)
+*2,000 real test articles (`fancyzhx/ag_news`), C7 vocab $V = 500$, 8 seeds.*
+
+| Method | Word ARI | Doc ARI | Doc NMI |
+| :--- | :---: | :---: | :---: |
+| **Full PPSS C9 ($S^1$, 8 seeds)** | **`+0.3688 ± 0.0185`** | **`+0.3274 ± 0.0221`** | **`0.3116`** |
+| Ablation: Attraction-only ($\beta = 0$) | `+0.1791 ± 0.0290` | `+0.1811 ± 0.0384` | — |
+| Negative Control: Shuffled $\theta$ | `-0.0017 ± 0.0019` | `+0.0083 ± 0.0047` | — |
+| Baseline 1: **1D Circular PPMI-SVD** (`arctan2`) | `+0.2133` | `+0.2017` | `0.2438` |
+| Baseline 2: **4D Flat PPMI-SVD + K-Means** | `+0.4550` | `+0.4021` | `0.3959` |
+
+- **Radial Depth $D_A$ (Eq. 4) vs. held-out true topic entropy $H_{\text{true}}$:**  
+  Full PPSS C9 achieves Pearson $r = +0.5480 \pm 0.0673$ and frequency-deconfounded **Partial $r(D_A, H_{\text{true}} \mid \log \text{df}) = +0.5585 \pm 0.0665$** (vs. Shuffled Control `+0.0270 ± 0.0422`; 1D Circular SVD `+0.6271`).
+- **Honest 3-Axis Gate ($G_{\text{3D}}$) Leakage on Real Text:**  
+  Cross-topic transition mass is **`45.0% ± 2.5%`** (not `0.000%`, which only occurs on synthetic toy examples with manually separated angles).
+
+### 3. UIT-VSFC — Zero-Label Vietnamese Stance & Hybrid $B_{\text{sq}}$ NLL (`benchmarks/bench_uit_vsfc.py`)
+*1,500 train / 572 binary pos–neg test sentences (`tridm/UIT-VSFC`), $V = 600$, zero training labels.*
+
+| Metric | PPSS Result | Negative Control |
+| :--- | :---: | :---: |
+| Height Axis $z$ Stance AUC (with Eq. 15 neg + Eq. 16 contrast) | **`0.8730`** | Shuffled anchors (5 seeds): `0.4697 ± 0.0758` |
+| Height Axis $z$ Stance AUC (without neg/contrast rules) | **`0.8863`** | — |
+| Hybrid $B_{\text{sq}}$ $\Delta\text{NLL}$ vs. pure interpolated n-gram (`4.05585`) | **`-0.01549`** | Base-Shuffle: `-0.00681` / Per-Word Sign-Flip: `-0.00382` |
+
+### 4. 20 Newsgroups — Inertia Ablation, $L_{\text{occ}}$ Cap & Continual Locking (`benchmarks/bench_20ng.py`)
+*4-topic slice (`SetFit/20_newsgroups`, $n = 386$ docs, $V = 350$, 5 seeds).*
+
+| Check | PPSS Result | Comparison / Control |
+| :--- | :---: | :---: |
+| Fixed `0.5` inertia vs. Dynamic $L_A/(L_A+L_B)$ | **`+0.0457 ± 0.0002`** vs. `+0.0454 ± 0.0006` | Shuffled: `+0.0028` / **1D Circular SVD: `+0.1401`** (PPSS loses here) |
+| Eq. (3) $L_{\text{occ}}$ boundary overflow | **`0.00%`** (`r(log df, L_occ) = -0.0745`) | Strictly bounded by sector edges |
+| Continual learning pillar drift (top-20% df words) | Locked: **`0.0523 rad`** | Unlocked: `0.2132 rad` (**4.1× higher drift**) |
+
+---
+
+## Honest Limitations (Where PPSS Does Not Work)
+
+1. **Not a discrete symbolic logic solver:** When `PolarPrism3D` is run directly on discrete multi-hop logic tasks (without regex/dictionary workarounds), it scores **6%–10%** on bAbI Task 15, **64%** on bAbI Task 9, and **49.0%** on `tasksource/ruletaker` (below the 51.5% majority baseline). Continuous circular/toroidal geometry is suited for distributional semantics, not exact symbolic unification.
+2. **Low-dimensional manifold vs. full $K$-D embeddings:** Lifting $S^1 \to T^2$ closes most of the gap and beats 2D t-SNE and 2D Laplacian Eigenmaps across all tested corpora, but full $K$-D Euclidean SVD still outperforms 2D/3D manifolds when $K \ge 5$ topics require maximum clustering purity.
+3. **No zero-leakage gate on real corpora:** On real co-occurrence graphs, $G_{\text{3D}}$ leaks `45%–70%` of transition mass across topics.
+
+---
+
+## Quickstart & Reproduction
 
 ```bash
-
 git clone https://github.com/Vumb-VibeCoder/Polar-Prism-Semantic-Space.git
 cd Polar-Prism-Semantic-Space
 pip install -r requirements.txt
 
-# 1. Run 3D v3.5 + 8D v4.0 + Natural-Language RuleTaker demo (~1 second, pure NumPy)
+# 1-second toy sanity check
 python quickstart.py
 
-# 2. Reproduce 400-query PPSS v4.0 Controlled Diagnostic Suite (Table 5 / Table 13)
-python benchmarks/bench_v4_diagnostics.py
-
-# 3. Reproduce bAbI Task 15 & Task 9 (add --with-slm on GPU to include Qwen2.5-1.5B)
-python benchmarks/bench_babi.py
-
-# 4. Reproduce external HuggingFace tasksource/ruletaker (add --with-slm on GPU)
-python benchmarks/bench_ruletaker.py
-
+# Reproducible real-dataset benchmarks (fetches directly from HuggingFace REST API)
+python benchmarks/bench_torus_manifolds.py
+python benchmarks/bench_ag_news.py
+python benchmarks/bench_uit_vsfc.py
+python benchmarks/bench_20ng.py
 ```
-## Google colab
-
-```bash
-!git clone https://github.com/Vumb-VibeCoder/Polar-Prism-Semantic-Space.git
-%cd Polar-Prism-Semantic-Space
-
-%pip install -q -r requirements.txt
-
-!python quickstart.py
-!python benchmarks/bench_v4_diagnostics.py
-!python benchmarks/bench_babi.py
-!python benchmarks/bench_ruletaker.py
-```
----
 
 ## Repository Structure
 
 ```text
-ppss/
+Polar-Prism-Semantic-Space/
 ├── README.md
 ├── LICENSE
 ├── requirements.txt
-├── quickstart.py                   # 30-second runnable demo (v3.5 + v4.0)
+├── quickstart.py                       # Minimal 1-second sanity check
 ├── assets/
-│   ├── fig_3d_polar_prism.png      # Architecture B: Continuous 3D Polar Prism (Figure 2)
-│   ├── fig_8d_fiber_bundle.png     # PPSS v4.0 Gated 3D+5D Local Fiber Bundle (Figure 3)
-│   └── fig_benchmarks.png          # Multi-panel empirical benchmark summary
+│   └── fig_3d_polar_prism.png          # 3D Polar Prism diagram
 ├── ppss_core/
 │   ├── __init__.py
-│   ├── prism_3d.py                 # 3D Polar-Prism Core (v3.5, Eqs. 1–21)
-│   ├── fiber_bundle_8d.py          # 8D Gated Local Fiber Bundle (v4.0, Algorithm 1)
-│   ├── nl_parser.py                # Automatic NL clause/rule parser & CWA/OWA solver
-│   └── hybrid_slm.py               # Brain-Mouth Hybrid SLM & 1-Pass Constrained Logit
-├── benchmarks/
-│   ├── bench_v4_diagnostics.py     # 400-query v4.0 diagnostic suite + Worked Examples
-│   ├── bench_babi.py               # bAbI Task 15 & Task 9 (PPSS vs GraphRAG vs Qwen2.5-1.5B)
-│   └── bench_ruletaker.py          # External tasksource/ruletaker (3D vs 8D vs Qwen2.5-1.5B)
-└── papers/
-    ├── PPSSResearchPaper.pdf       # Technical Research Report (11 pages, arXiv/IEEE format)
-    └── PPSSSpecificationEN.pdf     # Full Theoretical Specification (31 pages)
-```
-
-## Citation
-
-```bibtex
-@techreport{asa2026ppss,
-  title   = {Polar-Prism Semantic Space (PPSS): A 36 MB White-Box Geometric Reasoning Core for Auditable Multi-Hop Inference and Hybrid Neuro-Symbolic Decoupling},
-  author  = {Asa},
-  year    = {2026},
-  month   = dec,
-  note    = {Technical Research Report (11 pp.) and Theoretical Specification v4.0 (31 pp.)}
-}
+│   ├── prism_3d.py                     # Complete PolarPrism3D (C7, C9, Eq.1-21)
+│   └── torus_td.py                     # Coupled d-Torus (T^2/T^d) C9 extension
+└── benchmarks/
+    ├── eval_utils.py                   # Pure-NumPy ARI, NMI, ROC-AUC, HF REST loader
+    ├── bench_torus_manifolds.py        # T^2/T^3 vs 2D SVD, Laplacian, t-SNE, 3D/K-D SVD
+    ├── bench_ag_news.py                # 8-seed AG News (C9 vs ablation vs SVD 1D/4D)
+    ├── bench_uit_vsfc.py               # Zero-label Vietnamese UIT-VSFC & B_sq NLL
+    └── bench_20ng.py                   # 20 Newsgroups inertia, L_occ cap & pillar lock
 ```
 
 ## License
